@@ -7,6 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#2F6BE8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Fluxo">
+<meta name="application-name" content="Fluxo">
 <title>Fluxo — Controle Financeiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,17 +101,31 @@
     border:2px solid #fff; box-shadow:0 2px 8px rgba(22,32,60,0.12);
   }
   .avatar img{ width:100%;height:100%;object-fit:cover; }
+  .profile-photo img, .avatar img{ image-rendering:auto; }
 
   /* ---------- Profile sheet ---------- */
   .profile-photo-wrap{ display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:22px; }
   .profile-photo{
-    width:104px;height:104px;border-radius:50%;
+    width:132px;height:132px;border-radius:50%;
     background:var(--blue-soft); display:flex;align-items:center;justify-content:center;
-    font-size:38px; overflow:hidden; border:3px solid #fff;
+    font-size:48px; overflow:hidden; border:3px solid #fff;
     box-shadow:0 8px 22px rgba(22,32,60,0.14); position:relative;
   }
   .profile-photo img{ width:100%;height:100%;object-fit:cover; }
   .photo-actions{ display:flex; gap:8px; }
+  .avatar-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:18px; }
+  .avatar-opt{
+    aspect-ratio:1; border-radius:50%; border:2.5px solid transparent;
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+    background:#EEF2F8; overflow:hidden; padding:0;
+  }
+  .avatar-opt svg{ width:100%; height:100%; display:block; }
+  .avatar-opt.active{ border-color:var(--blue); box-shadow:0 0 0 2px var(--blue-soft); }
+  #avatarGrid{ grid-template-columns:repeat(4,1fr); }
+  #profilePhotoPlaceholder{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+  #profilePhotoPlaceholder svg{ width:100%; height:100%; display:block; }
+  #avatarInitials{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+  #avatarInitials svg{ width:100%; height:100%; display:block; }
   .photo-btn{
     padding:11px 16px; border-radius:var(--r-full);
     border:1.5px solid var(--line); background:#fff;
@@ -393,6 +412,28 @@
     color:var(--slate); font-size:14px;
     display:flex; align-items:center; justify-content:center;
   }
+
+  /* ---------- Marca e assinatura ---------- */
+  .brand-hero{ display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:6px; }
+  .brand-hero .bh-mark{ width:88px; height:88px; }
+  .brand-hero .bh-mark svg{ width:100%; height:100%; display:block; }
+  .brand-hero .bh-title{
+    font-family:'Space Grotesk',sans-serif; font-size:21px; font-weight:700; color:var(--ink);
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .brand-hero .bh-title i{ width:7px;height:7px;border-radius:50%;background:var(--gold); display:inline-block; }
+  .brand-hero .bh-tag{ font-size:12.5px; color:var(--slate); text-align:center; line-height:1.5; }
+
+  .signature{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:22px 0 6px; text-align:center;
+  }
+  .signature .sig-mark{ width:40px; height:40px; opacity:0.92; }
+  .signature .sig-mark svg{ width:100%; height:100%; display:block; }
+  .signature .sig-name{
+    font-size:12.5px; font-weight:600; color:var(--ink-soft); letter-spacing:0.01em;
+  }
+  .signature .sig-sub{ font-size:11px; color:var(--slate); }
 
   /* ---------- Recorrentes ---------- */
   .switch-row{
@@ -863,6 +904,26 @@
   .error-msg{color:var(--coral-dark);font-size:12.5px;font-weight:600;margin:-10px 0 14px;display:none;}
   .error-msg.show{display:block;}
 
+  .voice-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:14px; margin-bottom:14px;
+    border-radius:var(--r-full); border:1.5px solid var(--blue);
+    background:var(--blue-soft); color:var(--blue-dark);
+    font-size:14px; font-weight:700;
+  }
+  .voice-btn.listening{
+    background:var(--blue); color:#fff; border-color:var(--blue);
+    animation:voicePulse 1.1s ease-in-out infinite;
+  }
+  @keyframes voicePulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(47,107,232,0.35); }
+    50%{ box-shadow:0 0 0 10px rgba(47,107,232,0); }
+  }
+  .voice-heard{
+    font-size:12px; color:var(--slate); text-align:center;
+    margin:-8px 0 14px; line-height:1.4; font-style:italic;
+  }
+
   @media (hover:hover){
     .btn-primary:hover{background:var(--blue-dark);}
     .add-bar:hover{background:var(--blue-dark);}
@@ -1035,6 +1096,12 @@
         <button class="btn-primary" id="emptyAddBtn">Adicionar a primeira</button>
       </div>
     </section>
+
+    <div class="signature">
+      <div class="sig-mark" id="sigMarkHome"></div>
+      <div class="sig-name">Created by Jerônimo Bondan</div>
+      <div class="sig-sub">Fluxo · seu dinheiro em movimento</div>
+    </div>
   </main>
 
   <!-- ============ VIEW: DASHBOARD ============ -->
@@ -1153,6 +1220,10 @@
         <button data-type="expense" class="active">Despesa</button>
         <button data-type="income">Receita</button>
       </div>
+
+      <button type="button" class="voice-btn" id="voiceBtn" hidden>🎙️ Preencher por voz</button>
+      <p class="voice-heard" id="voiceHeard" hidden></p>
+
       <input type="text" inputmode="decimal" id="amountInput" class="amount-input" placeholder="R$ 0,00">
       <p class="error-msg" id="errorMsg">Confira o valor, a categoria e o cartão selecionado.</p>
 
@@ -1237,9 +1308,14 @@
   <div class="sheet-overlay" id="profileSheetOverlay" hidden>
     <div class="sheet">
       <div class="sheet-handle"></div>
+      <div class="brand-hero" id="brandHero" hidden>
+        <div class="bh-mark" id="brandHeroMark"></div>
+        <div class="bh-title">Fluxo<i></i></div>
+        <div class="bh-tag">Seu controle financeiro, do jeito simples.</div>
+      </div>
       <h3 class="sheet-title" id="profileSheetTitle">Seu perfil</h3>
       <p class="welcome-text" id="profileWelcome" hidden>
-        Bem-vindo ao Fluxo! Como você quer ser chamado?
+        Como você quer ser chamado?
       </p>
       <p class="error-msg" id="profileErrorMsg">Digite ao menos o seu nome.</p>
 
@@ -1248,10 +1324,24 @@
           <img id="profilePhotoImg" alt="" hidden>
           <span id="profilePhotoPlaceholder">🙂</span>
         </div>
-        <div class="photo-actions">
-          <button class="photo-btn" id="choosePhotoBtn">Escolher foto</button>
-          <button class="photo-btn danger" id="removePhotoBtn" hidden>Remover</button>
+      </div>
+
+      <div class="type-toggle" id="avatarModeToggle">
+        <button type="button" data-mode="avatar" class="active">Escolher avatar</button>
+        <button type="button" data-mode="photo">Usar minha foto</button>
+      </div>
+
+      <div id="avatarPickerWrap">
+        <div class="avatar-grid" id="avatarGrid"></div>
+      </div>
+
+      <div id="photoPickerWrap" hidden>
+        <div class="photo-actions" style="justify-content:center;">
+          <button class="photo-btn" id="choosePhotoBtn">Escolher da galeria</button>
+          <button class="photo-btn danger" id="removePhotoBtn" hidden>Remover foto</button>
         </div>
+        <p class="hint" style="text-align:center;">JPG, PNG ou HEIC de até 10 MB. A foto é recortada em quadrado e reduzida para 512×512 automaticamente — pode mandar a original.</p>
+        <p class="hint" style="text-align:center;">Se o seletor de arquivos não abrir no seu aparelho, use a aba de avatares.</p>
         <input type="file" id="photoInput" accept="image/*" hidden>
       </div>
 
@@ -1265,6 +1355,7 @@
       </div>
 
       <button class="btn-primary btn-block" id="saveProfileBtn">Salvar perfil</button>
+      <button class="btn-text" id="skipProfileBtn" hidden>Pular por enquanto</button>
       <button class="btn-text" id="cancelProfileBtn">Cancelar</button>
     </div>
   </div>
@@ -1274,6 +1365,15 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <h3 class="sheet-title">Ajustes</h3>
+
+      <div class="settings-row" id="installRow" hidden>
+        <div class="row-icon" style="background:var(--blue-soft);">📲</div>
+        <div class="settings-mid">
+          <div class="settings-name">Instalar o Fluxo</div>
+          <div class="settings-desc" id="installDesc">Adicione à tela inicial para abrir em tela cheia, sem a barra do navegador.</div>
+        </div>
+      </div>
+      <button class="btn-primary btn-block" id="installBtn" hidden style="margin-bottom:22px;">Instalar aplicativo</button>
 
       <div class="settings-row">
         <div class="row-icon" style="background:var(--blue-soft);">👤</div>
@@ -1351,6 +1451,12 @@
       </div>
       <button class="btn-danger" id="clearDataBtn">Limpar todos os dados</button>
 
+      <div class="signature">
+        <div class="sig-mark" id="sigMarkSettings"></div>
+        <div class="sig-name">Created by Jerônimo Bondan</div>
+        <div class="sig-sub">Fluxo · versão 1.0</div>
+      </div>
+
       <button class="btn-text" id="closeSettingsBtn">Fechar</button>
     </div>
   </div>
@@ -1378,6 +1484,117 @@
       {id:'outros_r', label:'Outros', emoji:'✦', color:'#6E75A8'},
     ]
   };
+  /* ---------------- Avatares ilustrados (SVG, sem imagens externas) ---------------- */
+  const AVATAR_STYLES = {
+    curto:    { blob:{cy:39, rx:23, ry:24}, back:'' },
+    raspado:  { blob:{cy:42, rx:22, ry:22}, back:'' },
+    espetado: { blob:{cy:40, rx:23, ry:23}, back:'',
+                extra:'M30,30 L34,12 L40,26 L46,8 L52,25 L58,10 L64,26 L70,16 L72,34 Z' },
+    ondulado: { blob:{cy:38, rx:24, ry:25},
+                back:'M26,40 C26,16 74,16 74,40 L74,74 C70,66 66,70 64,76 L64,44 L36,44 L36,76 C34,70 30,66 26,74 Z' },
+    longo:    { blob:{cy:37, rx:24, ry:25},
+                back:'M25,40 C25,13 75,13 75,40 L76,90 C71,82 66,84 64,90 L64,44 L36,44 L36,90 C34,84 29,82 24,90 Z' },
+    coque:    { blob:{cy:40, rx:23, ry:23}, backCircle:{cx:50, cy:13, r:9} },
+    crespo:   { blob:{cy:36, rx:27, ry:27}, back:'' },
+    rabo:     { blob:{cy:39, rx:23, ry:24},
+                back:'M72,36 C86,40 88,64 78,74 C84,60 79,44 70,40 Z' },
+    trancas:  { blob:{cy:38, rx:24, ry:24},
+                back:'M27,44 C27,18 73,18 73,44 L73,80 L68,80 L68,46 L32,46 L32,80 L27,80 Z' },
+  };
+
+  const AVATARS = [
+    {id:'a1',  bg:'#E8B93B', skin:'#F4CDA6', hair:'#3B2A24', style:'longo',    shirt:'#3FA9E8', blush:true},
+    {id:'a2',  bg:'#33ADA6', skin:'#E8B489', hair:'#1F1D22', style:'espetado', shirt:'#1B3D63', beard:true},
+    {id:'a3',  bg:'#6C8EE8', skin:'#8D5A32', hair:'#241C18', style:'crespo',   shirt:'#E86A5A'},
+    {id:'a4',  bg:'#E88A6A', skin:'#F7D9C0', hair:'#C98B33', style:'ondulado', shirt:'#3D7A5E', blush:true},
+    {id:'a5',  bg:'#7B6FC4', skin:'#C0834E', hair:'#2C2320', style:'coque',    shirt:'#E8C33B', blush:true},
+    {id:'a6',  bg:'#4FA98A', skin:'#F4CDA6', hair:'#6B4326', style:'curto',    shirt:'#2F4F7A', fringe:true},
+    {id:'a7',  bg:'#E86A8A', skin:'#7A4A28', hair:'#1E1815', style:'rabo',     shirt:'#F2F2F2', blush:true},
+    {id:'a8',  bg:'#3D7A9E', skin:'#E8B489', hair:'#A8A29B', style:'raspado',  shirt:'#5A5A5A', beard:true},
+    {id:'a9',  bg:'#C4703B', skin:'#F7D9C0', hair:'#2B2724', style:'curto',    shirt:'#8B4A9E'},
+    {id:'a10', bg:'#5EA85E', skin:'#C0834E', hair:'#A6432A', style:'ondulado', shirt:'#2C3E70', blush:true, fringe:true},
+    {id:'a11', bg:'#8A6ED6', skin:'#8D5A32', hair:'#2A211C', style:'trancas',  shirt:'#E8956A', blush:true},
+    {id:'a12', bg:'#D64F6A', skin:'#E8B489', hair:'#3B2A24', style:'espetado', shirt:'#38A87E'},
+  ];
+
+  /* Marca: celular + dinheiro em movimento (o "fluxo") */
+  function brandMark(){
+    const cx=60, cy=58, r=21;
+    const P=(a,rad)=>[cx+rad*Math.cos(a*Math.PI/180), cy+rad*Math.sin(a*Math.PI/180)];
+    const head=(a)=>{
+      const p=P(a,r);
+      const deg=(Math.atan2(Math.cos(a*Math.PI/180), -Math.sin(a*Math.PI/180))*180/Math.PI).toFixed(1);
+      return '<path d="M-5,-4.6 L6.2,0 L-5,4.6 Z" fill="var(--blue)" transform="translate('
+        + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + deg + ')"/>';
+    };
+    const a1=P(198,r), a2=P(332,r), a3=P(18,r), a4=P(152,r);
+    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + '<rect x="30" y="6" width="60" height="108" rx="13" fill="var(--ink)"/>'
+      + '<rect x="35" y="17" width="50" height="86" rx="6" fill="var(--blue-soft)"/>'
+      + '<rect x="52" y="10" width="16" height="3.2" rx="1.6" fill="var(--blue-soft)" opacity="0.55"/>'
+      + '<rect x="52" y="106" width="16" height="3.2" rx="1.6" fill="var(--blue-soft)" opacity="0.55"/>'
+      + '<path d="M'+a1[0].toFixed(1)+','+a1[1].toFixed(1)+' A'+r+','+r+' 0 0 1 '+a2[0].toFixed(1)+','+a2[1].toFixed(1)+'" stroke="var(--blue)" stroke-width="4.4" fill="none" stroke-linecap="round"/>'
+      + head(332)
+      + '<path d="M'+a3[0].toFixed(1)+','+a3[1].toFixed(1)+' A'+r+','+r+' 0 0 1 '+a4[0].toFixed(1)+','+a4[1].toFixed(1)+'" stroke="var(--blue)" stroke-width="4.4" fill="none" stroke-linecap="round"/>'
+      + head(152)
+      + '<circle cx="'+cx+'" cy="'+cy+'" r="15.5" fill="#C9922A"/>'
+      + '<circle cx="'+cx+'" cy="'+cy+'" r="12.8" fill="var(--gold)"/>'
+      + '<text x="'+cx+'" y="'+(cy+6.4)+'" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#5E410C" text-anchor="middle">$</text>'
+      + '</svg>';
+  }
+
+  let avatarClipSeq = 0;
+  function findAvatar(id){ return AVATARS.find(a => a.id === id) || null; }
+
+  function avatarSvg(a){
+    const st = AVATAR_STYLES[a.style] || AVATAR_STYLES.curto;
+    const clipId = 'fc' + (++avatarClipSeq);
+    let back = '';
+    if(st.back) back = '<path d="'+st.back+'" fill="'+a.hair+'"/>';
+    if(st.backCircle) back = '<circle cx="'+st.backCircle.cx+'" cy="'+st.backCircle.cy+'" r="'+st.backCircle.r+'" fill="'+a.hair+'"/>';
+    const extra = st.extra ? '<path d="'+st.extra+'" fill="'+a.hair+'"/>' : '';
+    const beard = a.beard
+      ? '<g clip-path="url(#'+clipId+')">'
+        + '<ellipse cx="50" cy="72" rx="23" ry="22" fill="'+a.hair+'"/>'
+        + '<ellipse cx="50" cy="61" rx="9.5" ry="5" fill="'+a.skin+'"/></g>'
+        + '<path d="M41,54 q9,4.5 18,0 q-4.5,-3.6 -9,-3.6 q-4.5,0 -9,3.6 Z" fill="'+a.hair+'"/>'
+      : '';
+    const fringe = a.fringe
+      ? '<path d="M29,45 C29,30 42,24 57,27 C65,29 70,36 70,45 C67,36 60,33 52,36 C43,39 35,44 29,45 Z" fill="'+a.hair+'"/>'
+      : '';
+    const blush = a.blush
+      ? '<ellipse cx="35.5" cy="54" rx="4.4" ry="2.9" fill="#E8736A" opacity="0.32"/>'
+        + '<ellipse cx="64.5" cy="54" rx="4.4" ry="2.9" fill="#E8736A" opacity="0.32"/>'
+      : '';
+
+    return '<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+      + (a.beard ? '<defs><clipPath id="'+clipId+'"><ellipse cx="50" cy="47" rx="21" ry="24"/></clipPath></defs>' : '')
+      + '<circle cx="50" cy="50" r="50" fill="'+a.bg+'"/>'
+      + back
+      + '<path d="M44,62 h12 v14 h-12 Z" fill="'+a.skin+'"/>'
+      + '<path d="M44,66 q6,7 12,0 v8 h-12 Z" fill="#000" opacity="0.13"/>'
+      + '<path d="M13,100 C13,80 30,73 50,73 C70,73 87,80 87,100 Z" fill="'+a.shirt+'"/>'
+      + '<path d="M43,73 L50,83 L57,73 C54,74.5 46,74.5 43,73 Z" fill="#000" opacity="0.15"/>'
+      + '<ellipse cx="28" cy="49" rx="3.7" ry="5.2" fill="'+a.skin+'"/>'
+      + '<ellipse cx="72" cy="49" rx="3.7" ry="5.2" fill="'+a.skin+'"/>'
+      + '<ellipse cx="50" cy="'+st.blob.cy+'" rx="'+st.blob.rx+'" ry="'+st.blob.ry+'" fill="'+a.hair+'"/>'
+      + extra
+      + '<ellipse cx="50" cy="47" rx="21" ry="24" fill="'+a.skin+'"/>'
+      + fringe
+      + beard
+      + '<path d="M36,39.5 q5,-3.5 10,-0.6" stroke="'+a.hair+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M54,38.9 q5,-2.9 10,0.6" stroke="'+a.hair+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="41" cy="47" rx="4.5" ry="5.1" fill="#FFF"/>'
+      + '<ellipse cx="59" cy="47" rx="4.5" ry="5.1" fill="#FFF"/>'
+      + '<circle cx="41.6" cy="47.6" r="2.5" fill="#3A2E28"/>'
+      + '<circle cx="59.6" cy="47.6" r="2.5" fill="#3A2E28"/>'
+      + '<circle cx="42.6" cy="46.4" r="0.95" fill="#FFF"/>'
+      + '<circle cx="60.6" cy="46.4" r="0.95" fill="#FFF"/>'
+      + '<path d="M50,50 q-2.3,5.2 1.7,5.6" stroke="#000" stroke-width="1.4" fill="none" opacity="0.2" stroke-linecap="round"/>'
+      + blush
+      + '<path d="M44,60.5 q6,5.5 12,0" stroke="'+(a.beard ? '#D99A8C' : '#8C4A3F')+'" stroke-width="2.3" fill="none" stroke-linecap="round"/>'
+      + '</svg>';
+  }
   const CARD_COLORS = ['#6A5BC4','#2E9E9E','#C4702F','#3D74C4','#8B5CA8','#1F8A5F'];
 
   const BRANDS = [
@@ -1415,6 +1632,34 @@
   const STORAGE_KEY_V2 = 'fluxo_data_v2';
   const STORAGE_KEY_PROFILE = 'fluxo_profile_v1';
   const STORAGE_KEY_V1 = 'fluxo_transactions_v1';
+
+  /* Armazenamento: localStorage é o que funciona de verdade quando o app
+     está publicado (Netlify, instalado no celular etc.) — é o padrão de
+     qualquer navegador, sem depender de nada externo. Se o app estiver
+     rodando dentro do Claude (pré-visualização), aproveita window.storage
+     quando disponível; fora daqui, cai direto no localStorage. */
+  const hasClaudeStorage = (typeof window !== 'undefined')
+    && window.storage && typeof window.storage.get === 'function' && typeof window.storage.set === 'function';
+
+  async function storageGet(key){
+    if(hasClaudeStorage){
+      try{
+        const res = await window.storage.get(key, false);
+        return (res && typeof res.value === 'string') ? res.value : null;
+      }catch(e){ /* cai para localStorage abaixo */ }
+    }
+    try{ return localStorage.getItem(key); }
+    catch(e){ return null; }
+  }
+
+  async function storageSet(key, value){
+    if(hasClaudeStorage){
+      try{ await window.storage.set(key, value, false); return true; }
+      catch(e){ /* cai para localStorage abaixo */ }
+    }
+    try{ localStorage.setItem(key, value); return true; }
+    catch(e){ return false; }
+  }
   const fmt = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
   const monthNames = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const monthShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1427,8 +1672,10 @@
     activeView: 'home',
     selectedDay: null,
     theme: 'camadas',
-    profile: {name:'', email:'', photo:''},
+    profile: {name:'', email:'', photo:'', avatar:'', setupDone:false},
     pendingPhoto: null,
+    pendingAvatar: null,
+    avatarMode: 'avatar',
     accent: 'azul',
     recurrences: [],
     formRecurring: false,
@@ -1463,9 +1710,9 @@
 
   async function loadData(){
     try{
-      const res = await window.storage.get(STORAGE_KEY_V2, false);
-      if(res && res.value){
-        const parsed = JSON.parse(res.value);
+      const raw = await storageGet(STORAGE_KEY_V2);
+      if(raw){
+        const parsed = JSON.parse(raw);
         state.transactions = Array.isArray(parsed.transactions) ? parsed.transactions : [];
         state.cards = Array.isArray(parsed.cards) ? parsed.cards : [];
         if(parsed.theme) state.theme = parsed.theme;
@@ -1475,9 +1722,9 @@
       }
     }catch(e){}
     try{
-      const old = await window.storage.get(STORAGE_KEY_V1, false);
-      if(old && old.value){
-        const arr = JSON.parse(old.value);
+      const oldRaw = await storageGet(STORAGE_KEY_V1);
+      if(oldRaw){
+        const arr = JSON.parse(oldRaw);
         if(Array.isArray(arr)) state.transactions = arr;
       }
     }catch(e){}
@@ -1485,13 +1732,15 @@
 
   async function loadProfile(){
     try{
-      const res = await window.storage.get(STORAGE_KEY_PROFILE, false);
-      if(res && res.value){
-        const p = JSON.parse(res.value);
+      const raw = await storageGet(STORAGE_KEY_PROFILE);
+      if(raw){
+        const p = JSON.parse(raw);
         state.profile = {
           name: typeof p.name === 'string' ? p.name : '',
           email: typeof p.email === 'string' ? p.email : '',
           photo: typeof p.photo === 'string' ? p.photo : '',
+          avatar: typeof p.avatar === 'string' ? p.avatar : '',
+          setupDone: p.setupDone === true,
         };
       }
     }catch(e){ /* no profile yet */ }
@@ -1499,8 +1748,7 @@
 
   async function saveProfile(){
     try{
-      await window.storage.set(STORAGE_KEY_PROFILE, JSON.stringify(state.profile), false);
-      return true;
+      return await storageSet(STORAGE_KEY_PROFILE, JSON.stringify(state.profile));
     }catch(e){
       console.error('Não foi possível salvar o perfil.', e);
       return false;
@@ -1541,42 +1789,109 @@
     } else {
       img.hidden = true;
       initials.hidden = false;
-      initials.textContent = name ? initialsOf(name) : '🙂';
+      const av = state.profile.avatar ? findAvatar(state.profile.avatar) : null;
+      if(av) initials.innerHTML = avatarSvg(av);
+      else if(state.profile.avatar) initials.textContent = state.profile.avatar;
+      else initials.textContent = name ? initialsOf(name) : '🙂';
     }
 
     const sp = document.getElementById('settingsProfileName');
     if(sp) sp.textContent = name ? name : 'Seu perfil';
   }
 
-  /* Resize before storing: keeps the saved photo small and well within limits */
-  function processPhotoFile(file){
-    return new Promise((resolve, reject)=>{
-      if(!file || !file.type.startsWith('image/')){ reject(new Error('Arquivo inválido')); return; }
-      const reader = new FileReader();
-      reader.onerror = ()=> reject(new Error('Falha ao ler o arquivo'));
-      reader.onload = ()=>{
-        const img = new Image();
-        img.onerror = ()=> reject(new Error('Imagem inválida'));
-        img.onload = ()=>{
-          const MAX = 280;
-          const side = Math.min(img.width, img.height);
-          const sx = (img.width - side)/2;
-          const sy = (img.height - side)/2;
-          const canvas = document.createElement('canvas');
-          canvas.width = MAX; canvas.height = MAX;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, sx, sy, side, side, 0, 0, MAX, MAX);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+  /* Limites no padrão de apps de mercado: arquivo até 10 MB na entrada,
+     recortado no centro e reduzido para 512x512 antes de salvar.
+     Fotos de câmera de verdade (4000px+) usam createImageBitmap quando
+     disponível — muito mais leve que decodificar via base64 — e nunca
+     ficam presas: há um tempo-limite que sempre resolve ou avisa. */
+  const PHOTO_MAX_FILE_MB = 10;
+  const PHOTO_OUTPUT_PX = 512;
+  const PHOTO_TIMEOUT_MS = 20000;
+
+  function renderPhotoAt(source, size, quality){
+    const sw = source.width, sh = source.height;
+    const side = Math.min(sw, sh);
+    const sx = (sw - side)/2, sy = (sh - side)/2;
+    const canvas = document.createElement('canvas');
+    canvas.width = size; canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source, sx, sy, side, side, 0, 0, size, size);
+    if(source.close) source.close(); // libera memória do createImageBitmap
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  function withTimeout(promise, ms, timeoutMessage){
+    let timer;
+    const timeout = new Promise((_, reject)=>{
+      timer = setTimeout(()=> reject(new Error(timeoutMessage)), ms);
     });
+    return Promise.race([promise, timeout]).finally(()=> clearTimeout(timer));
+  }
+
+  /* Decodifica o arquivo já corrigindo a rotação EXIF (comum em fotos de celular).
+     createImageBitmap é a via rápida (suportada nos navegadores mobile atuais);
+     se não existir, cai para <img> + object URL, que ainda é bem mais leve que base64. */
+  function decodeImageFile(file){
+    if('createImageBitmap' in window){
+      return createImageBitmap(file, {imageOrientation:'from-image'})
+        .catch(()=> createImageBitmap(file)); // navegador sem suporte à opção: decodifica assim mesmo
+    }
+    return new Promise((resolve, reject)=>{
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = ()=>{ URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error('Não foi possível abrir essa imagem. Tente outro formato (JPG ou PNG).')); };
+      img.src = url;
+    });
+  }
+
+  async function processPhotoFile(file){
+    if(!file || !file.type.startsWith('image/')){
+      throw new Error('Esse arquivo não é uma imagem. Use JPG, PNG ou HEIC.');
+    }
+    const mb = file.size / (1024*1024);
+    if(mb > PHOTO_MAX_FILE_MB){
+      throw new Error('Imagem de ' + mb.toFixed(1) + ' MB. O limite é ' + PHOTO_MAX_FILE_MB + ' MB — escolha outra ou reduza antes.');
+    }
+    const work = (async ()=>{
+      const source = await decodeImageFile(file);
+      return renderPhotoAt(source, PHOTO_OUTPUT_PX, 0.85);
+    })();
+    try{
+      return await withTimeout(work, PHOTO_TIMEOUT_MS,
+        'Essa imagem demorou demais para processar. Tente uma foto tirada direto da câmera do app de fotos, ou use um avatar.');
+    }catch(err){
+      throw (err instanceof Error) ? err : new Error('Não foi possível processar essa imagem. Tente outra.');
+    }
+  }
+
+  /* Se o armazenamento recusar, tenta versões menores antes de desistir */
+  async function saveProfileWithFallback(){
+    if(await saveProfile()) return true;
+    if(!state.profile.photo) return false;
+    const sizes = [360, 256, 160];
+    const original = state.profile.photo;
+    for(const size of sizes){
+      const smaller = await new Promise((resolve)=>{
+        const img = new Image();
+        img.onerror = ()=> resolve(null);
+        img.onload = ()=>{
+          try{ resolve(renderPhotoAt(img, size, 0.8)); }catch(e){ resolve(null); }
+        };
+        img.src = original;
+      });
+      if(!smaller) continue;
+      state.profile.photo = smaller;
+      if(await saveProfile()) return true;
+    }
+    state.profile.photo = original;
+    return false;
   }
 
   async function saveData(){
     try{
-      await window.storage.set(STORAGE_KEY_V2, JSON.stringify({transactions: state.transactions, cards: state.cards, theme: state.theme, accent: state.accent, recurrences: state.recurrences}), false);
+      await storageSet(STORAGE_KEY_V2, JSON.stringify({transactions: state.transactions, cards: state.cards, theme: state.theme, accent: state.accent, recurrences: state.recurrences}));
     }catch(e){ console.error('Não foi possível salvar os dados.', e); }
   }
 
@@ -2556,7 +2871,66 @@
   }
 
   /* ---------------- View switching ---------------- */
-  function setView(view){
+  /* ---------------- Navegação com o botão Voltar ----------------
+     Sem isso, o botão de voltar do Android sai do app e "zera" a tela
+     (o app recarrega do zero — os dados continuam salvos, mas a
+     sensação é de ter perdido tudo). A correção: toda vez que abrimos
+     uma janela ou trocamos de aba, empilhamos uma entrada no histórico.
+     Voltar então fecha só a janela de cima, e só sai do app quando não
+     há mais nada aberto — do jeito que qualquer app nativo funciona. */
+  function navPush(tag){
+    try{ history.pushState({fluxoNav: tag}, ''); }catch(e){}
+  }
+  function navPop(tag){
+    if(history.state && history.state.fluxoNav === tag){
+      try{ history.back(); }catch(e){}
+    }
+  }
+  function showOverlay(id, tag){
+    document.getElementById(id).hidden = false;
+    navPush(tag);
+  }
+  function hideOverlay(id, tag){
+    const el = document.getElementById(id);
+    if(el.hidden) return;
+    el.hidden = true;
+    navPop(tag);
+  }
+  window.addEventListener('popstate', ()=>{
+    // Fecha o que estiver aberto no momento, do mais específico para o mais geral.
+    // Aqui só escondemos o elemento — o histórico já mudou sozinho, não mexemos nele de novo.
+    if(!document.getElementById('cardSheetOverlay').hidden){
+      document.getElementById('cardSheetOverlay').hidden = true;
+      if(state.cardSheetFromTx){ document.getElementById('sheetOverlay').hidden = false; }
+      state.cardSheetFromTx = false;
+      return;
+    }
+    if(!document.getElementById('sheetOverlay').hidden){
+      stopVoiceInput();
+      document.getElementById('sheetOverlay').hidden = true;
+      state.editingId = null;
+      state.installments = 1;
+      state.formRecurring = false;
+      return;
+    }
+    if(!document.getElementById('profileSheetOverlay').hidden){
+      document.getElementById('profileSheetOverlay').hidden = true;
+      state.pendingPhoto = null;
+      state.pendingAvatar = null;
+      return;
+    }
+    if(!document.getElementById('settingsSheetOverlay').hidden){
+      document.getElementById('settingsSheetOverlay').hidden = true;
+      return;
+    }
+    if(state.activeView !== 'home'){
+      applyView('home');
+      return;
+    }
+    // Nada aberto e já na tela inicial: deixa o Voltar sair do app normalmente.
+  });
+
+  function applyView(view){
     state.activeView = view;
     document.getElementById('viewHome').hidden = view !== 'home';
     document.getElementById('viewDashboard').hidden = view !== 'dashboard';
@@ -2567,6 +2941,14 @@
     });
     renderAll();
     window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function setView(view){
+    const leavingHome = state.activeView === 'home' && view !== 'home';
+    const enteringHome = state.activeView !== 'home' && view === 'home';
+    applyView(view);
+    if(leavingHome){ navPush('view'); }
+    else if(enteringHome){ navPop('view'); }
   }
 
   function renderAll(){
@@ -2710,6 +3092,7 @@
     document.getElementById('deleteTxBtn').hidden = !editing;
     document.getElementById('saveBtn').textContent = editing ? 'Salvar alterações' : 'Salvar transação';
     document.getElementById('errorMsg').classList.remove('show');
+    document.getElementById('voiceHeard').hidden = true;
     document.querySelectorAll('#typeToggle button').forEach(b=>b.classList.toggle('active', b.dataset.type===state.formType));
     document.querySelectorAll('#paymentToggle button').forEach(b=>b.classList.toggle('active', b.dataset.method===state.txPaymentMethod));
     document.getElementById('paymentField').style.display = state.formType==='expense' ? '' : 'none';
@@ -2718,10 +3101,11 @@
     if(state.txPaymentMethod === 'credit') renderCardChips();
     renderInstallments();
     renderCategoryGrid();
-    document.getElementById('sheetOverlay').hidden = false;
+    showOverlay('sheetOverlay', 'sheet');
   }
   function closeSheet(){
-    document.getElementById('sheetOverlay').hidden = true;
+    stopVoiceInput();
+    hideOverlay('sheetOverlay', 'sheet');
     state.editingId = null;
     state.installments = 1;
     state.formRecurring = false;
@@ -2846,9 +3230,9 @@
     document.getElementById('cardClosingInput').value = '';
     document.getElementById('cardDueInput').value = '';
     document.getElementById('cardErrorMsg').classList.remove('show');
-    document.getElementById('cardSheetOverlay').hidden = false;
+    showOverlay('cardSheetOverlay', 'cardSheet');
   }
-  function closeCardSheetOnly(){ document.getElementById('cardSheetOverlay').hidden = true; }
+  function closeCardSheetOnly(){ hideOverlay('cardSheetOverlay', 'cardSheet'); }
 
   async function handleSaveCard(){
     const name = document.getElementById('cardNameInput').value.trim();
@@ -2873,6 +3257,115 @@
   }
 
   /* ---------------- Notifications ---------------- */
+  /* ---------------- Preenchimento por voz ---------------- */
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let voiceRecognizer = null;
+  let voiceListening = false;
+
+  function voiceSupported(){ return !!SpeechRec; }
+
+  function stripAccents(str){
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  /* Tenta entender o que foi falado: primeiro número vira o valor,
+     uma categoria conhecida citada no texto é pré-selecionada, e o
+     restante da frase vira a descrição. Nada é salvo sozinho — a
+     pessoa sempre vê os campos preenchidos e pode ajustar antes de
+     confirmar. */
+  function parseVoiceTranscript(text){
+    const lower = stripAccents(text.toLowerCase());
+    const numMatch = lower.match(/\d+(?:[.,]\d{1,2})?/);
+    const amount = numMatch ? parseAmount(numMatch[0]) : null;
+
+    const list = CATEGORIES[state.formType] || CATEGORIES.expense;
+    let categoryId = null;
+    let matchedCat = null;
+    for(const c of list){
+      if(lower.includes(stripAccents(c.label.toLowerCase()))){ categoryId = c.id; matchedCat = c; break; }
+    }
+
+    let desc = text;
+    if(numMatch){ desc = desc.replace(numMatch[0], ''); }
+    if(matchedCat){
+      desc = desc.replace(new RegExp(matchedCat.label, 'i'), '');
+    }
+    desc = desc.replace(/\breais?\b/gi, '').replace(/\bpila(s)?\b/gi, '');
+    desc = desc.replace(/\s{2,}/g, ' ').replace(/^[\s,.-]+|[\s,.-]+$/g, '');
+    if(!desc) desc = text.trim();
+
+    return {amount, categoryId, description: desc};
+  }
+
+  function updateVoiceUI(){
+    const btn = document.getElementById('voiceBtn');
+    btn.classList.toggle('listening', voiceListening);
+    btn.textContent = voiceListening ? '🎙️ Ouvindo…' : '🎙️ Preencher por voz';
+  }
+
+  function startVoiceInput(){
+    if(!voiceSupported() || voiceListening) return;
+    const heard = document.getElementById('voiceHeard');
+    heard.hidden = true;
+
+    voiceRecognizer = new SpeechRec();
+    voiceRecognizer.lang = 'pt-BR';
+    voiceRecognizer.interimResults = false;
+    voiceRecognizer.maxAlternatives = 1;
+
+    voiceRecognizer.onstart = ()=>{ voiceListening = true; updateVoiceUI(); };
+    voiceRecognizer.onend = ()=>{ voiceListening = false; updateVoiceUI(); };
+
+    voiceRecognizer.onresult = (e)=>{
+      const transcript = e.results[0][0].transcript;
+      const parsed = parseVoiceTranscript(transcript);
+
+      if(parsed.amount){
+        document.getElementById('amountInput').value = parsed.amount.toFixed(2).replace('.', ',');
+      }
+      if(parsed.categoryId){
+        state.formCategory = parsed.categoryId;
+        renderCategoryGrid();
+      }
+      document.getElementById('descInput').value = parsed.description;
+      if(!document.getElementById('installmentsField').hidden) renderInstallments();
+
+      heard.textContent = 'Ouvi: "' + transcript + '" — confira os campos antes de salvar.';
+      heard.hidden = false;
+    };
+
+    voiceRecognizer.onerror = (e)=>{
+      let msg = 'Não consegui entender. Tente falar de novo.';
+      if(e.error === 'not-allowed' || e.error === 'permission-denied'){
+        msg = 'Autorize o uso do microfone nas permissões do navegador para usar a voz.';
+      } else if(e.error === 'no-speech'){
+        msg = 'Não ouvi nada. Aproxime-se do microfone e tente de novo.';
+      } else if(e.error === 'network'){
+        msg = 'Sem conexão suficiente para reconhecer a voz agora.';
+      }
+      heard.textContent = msg;
+      heard.hidden = false;
+    };
+
+    try{ voiceRecognizer.start(); }
+    catch(err){ voiceListening = false; updateVoiceUI(); }
+  }
+
+  function stopVoiceInput(){
+    if(voiceRecognizer && voiceListening){
+      try{ voiceRecognizer.stop(); }catch(e){}
+    }
+  }
+
+  function initVoiceButton(){
+    const btn = document.getElementById('voiceBtn');
+    if(!voiceSupported()){ btn.hidden = true; return; }
+    btn.hidden = false;
+    btn.addEventListener('click', ()=>{
+      if(voiceListening){ stopVoiceInput(); } else { startVoiceInput(); }
+    });
+  }
+
   function updateNotificationUI(){
     const btn = document.getElementById('notifToggleBtn');
     const desc = document.getElementById('notifStatusDesc');
@@ -2917,8 +3410,42 @@
   });
 
   /* ---------------- Profile sheet ---------------- */
+  function currentPhoto(){
+    return state.pendingPhoto !== null ? state.pendingPhoto : state.profile.photo;
+  }
+  function currentAvatar(){
+    return state.pendingAvatar !== null ? state.pendingAvatar : state.profile.avatar;
+  }
+
+  function renderAvatarGrid(){
+    const grid = document.getElementById('avatarGrid');
+    const sel = currentAvatar();
+    grid.innerHTML = AVATARS.map(a=>
+      '<button type="button" class="avatar-opt'+(sel===a.id?' active':'')+'" data-avatar="'+a.id+'" aria-label="Avatar '+a.id.slice(1)+'">'
+      + avatarSvg(a) + '</button>'
+    ).join('');
+    grid.querySelectorAll('[data-avatar]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        state.pendingAvatar = btn.dataset.avatar;
+        state.pendingPhoto = '';
+        renderAvatarGrid();
+        renderPhotoPreview();
+      });
+    });
+  }
+
+  function setAvatarMode(mode){
+    state.avatarMode = mode;
+    document.querySelectorAll('#avatarModeToggle button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+    document.getElementById('avatarPickerWrap').hidden = mode !== 'avatar';
+    document.getElementById('photoPickerWrap').hidden = mode !== 'photo';
+  }
+
   function renderPhotoPreview(){
-    const photo = state.pendingPhoto !== null ? state.pendingPhoto : state.profile.photo;
+    const photo = currentPhoto();
+    const avatar = currentAvatar();
     const img = document.getElementById('profilePhotoImg');
     const ph = document.getElementById('profilePhotoPlaceholder');
     const removeBtn = document.getElementById('removePhotoBtn');
@@ -2926,25 +3453,38 @@
       img.src = photo; img.hidden = false; ph.hidden = true; removeBtn.hidden = false;
     } else {
       img.hidden = true; ph.hidden = false; removeBtn.hidden = true;
-      const nm = document.getElementById('profileNameInput').value.trim();
-      ph.textContent = nm ? initialsOf(nm) : '🙂';
+      const av = avatar ? findAvatar(avatar) : null;
+      if(av){ ph.innerHTML = avatarSvg(av); }
+      else if(avatar){ ph.textContent = avatar; }
+      else {
+        const nm = document.getElementById('profileNameInput').value.trim();
+        ph.textContent = nm ? initialsOf(nm) : '🙂';
+      }
     }
   }
 
   function openProfileSheet(isFirstRun){
     state.pendingPhoto = null;
+    state.pendingAvatar = null;
     document.getElementById('profileNameInput').value = state.profile.name || '';
     document.getElementById('profileEmailInput').value = state.profile.email || '';
     document.getElementById('profileErrorMsg').classList.remove('show');
     document.getElementById('profileWelcome').hidden = !isFirstRun;
+    document.getElementById('brandHero').hidden = !isFirstRun;
+    if(isFirstRun) document.getElementById('brandHeroMark').innerHTML = brandMark();
     document.getElementById('profileSheetTitle').textContent = isFirstRun ? 'Bem-vindo!' : 'Seu perfil';
     document.getElementById('cancelProfileBtn').hidden = !!isFirstRun;
+    document.getElementById('skipProfileBtn').hidden = !isFirstRun;
+    setAvatarMode(state.profile.photo ? 'photo' : 'avatar');
+    renderAvatarGrid();
     renderPhotoPreview();
     document.getElementById('profileSheetOverlay').hidden = false;
+    if(!isFirstRun) navPush('profileSheet');
   }
   function closeProfileSheet(){
-    document.getElementById('profileSheetOverlay').hidden = true;
+    hideOverlay('profileSheetOverlay', 'profileSheet');
     state.pendingPhoto = null;
+    state.pendingAvatar = null;
   }
 
   document.getElementById('avatarBtn').addEventListener('click', ()=> openProfileSheet(false));
@@ -2954,10 +3494,22 @@
   });
   document.getElementById('cancelProfileBtn').addEventListener('click', closeProfileSheet);
   document.getElementById('profileSheetOverlay').addEventListener('click', (e)=>{
-    if(e.target.id === 'profileSheetOverlay' && state.profile.name) closeProfileSheet();
+    if(e.target.id === 'profileSheetOverlay' && (state.profile.name || state.profile.setupDone)) closeProfileSheet();
   });
   document.getElementById('profileNameInput').addEventListener('input', ()=>{
     if(!(state.pendingPhoto !== null ? state.pendingPhoto : state.profile.photo)) renderPhotoPreview();
+  });
+
+  document.querySelectorAll('#avatarModeToggle button').forEach(btn=>{
+    btn.addEventListener('click', ()=> setAvatarMode(btn.dataset.mode));
+  });
+
+  document.getElementById('skipProfileBtn').addEventListener('click', async ()=>{
+    state.profile.setupDone = true;
+    if(!state.profile.name) state.profile.name = '';
+    await saveProfile();
+    closeProfileSheet();
+    renderProfileHeader();
   });
 
   document.getElementById('choosePhotoBtn').addEventListener('click', ()=>{
@@ -2967,19 +3519,31 @@
     const file = e.target.files && e.target.files[0];
     if(!file) return;
     const errEl = document.getElementById('profileErrorMsg');
+    const chooseBtn = document.getElementById('choosePhotoBtn');
+    const originalLabel = chooseBtn.textContent;
+    chooseBtn.textContent = 'Processando…';
+    chooseBtn.disabled = true;
+    errEl.classList.remove('show');
     try{
       state.pendingPhoto = await processPhotoFile(file);
-      errEl.classList.remove('show');
+      state.pendingAvatar = '';
+      renderAvatarGrid();
       renderPhotoPreview();
     }catch(err){
-      errEl.textContent = 'Não foi possível usar essa imagem. Tente outra foto.';
+      errEl.textContent = (err && err.message) ? err.message : 'Não foi possível usar essa imagem. Tente outra foto.';
       errEl.classList.add('show');
     }
+    chooseBtn.textContent = originalLabel;
+    chooseBtn.disabled = false;
     e.target.value = '';
   });
   document.getElementById('removePhotoBtn').addEventListener('click', ()=>{
     state.pendingPhoto = '';
     renderPhotoPreview();
+  });
+  document.getElementById('profilePhotoPreview').addEventListener('click', ()=>{
+    if(state.avatarMode === 'avatar') return;
+    document.getElementById('photoInput').click();
   });
 
   document.getElementById('saveProfileBtn').addEventListener('click', async ()=>{
@@ -2993,9 +3557,11 @@
     state.profile.name = name;
     state.profile.email = document.getElementById('profileEmailInput').value.trim();
     if(state.pendingPhoto !== null) state.profile.photo = state.pendingPhoto;
-    const ok = await saveProfile();
+    if(state.pendingAvatar !== null) state.profile.avatar = state.pendingAvatar;
+    state.profile.setupDone = true;
+    const ok = await saveProfileWithFallback();
     if(!ok){
-      errEl.textContent = 'Não deu para salvar a foto. Tente uma imagem menor.';
+      errEl.textContent = 'Não foi possível salvar a foto neste navegador. Use um avatar ou tente outra imagem.';
       errEl.classList.add('show');
       return;
     }
@@ -3192,9 +3758,10 @@
 
   function openSettings(){
     updateNotificationUI();
-    document.getElementById('settingsSheetOverlay').hidden = false;
+    updateInstallUI();
+    showOverlay('settingsSheetOverlay', 'settingsSheet');
   }
-  function closeSettings(){ document.getElementById('settingsSheetOverlay').hidden = true; }
+  function closeSettings(){ hideOverlay('settingsSheetOverlay', 'settingsSheet'); }
   document.getElementById('settingsBtn').addEventListener('click', openSettings);
   document.getElementById('navSettings').addEventListener('click', openSettings);
   document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
@@ -3238,8 +3805,68 @@
     renderFilters();
   });
 
+  /* ---------------- Instalação (PWA) ---------------- */
+  let deferredInstall = null;
+
+  function isStandalone(){
+    return window.matchMedia('(display-mode: standalone)').matches
+      || window.navigator.standalone === true;
+  }
+
+  function updateInstallUI(){
+    const row = document.getElementById('installRow');
+    const btn = document.getElementById('installBtn');
+    const desc = document.getElementById('installDesc');
+
+    if(isStandalone()){
+      row.hidden = false; btn.hidden = true;
+      desc.textContent = 'O Fluxo já está instalado neste aparelho. 🎉';
+      return;
+    }
+    if(deferredInstall){
+      row.hidden = false; btn.hidden = false;
+      desc.textContent = 'Adicione à tela inicial para abrir em tela cheia, sem a barra do navegador.';
+      return;
+    }
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    row.hidden = false; btn.hidden = true;
+    desc.textContent = isIOS
+      ? 'No iPhone: toque em Compartilhar (⬆️) na barra do Safari e escolha "Adicionar à Tela de Início".'
+      : 'No menu do navegador (⋮), escolha "Instalar aplicativo" ou "Adicionar à tela inicial".';
+  }
+
+  window.addEventListener('beforeinstallprompt', (e)=>{
+    e.preventDefault();
+    deferredInstall = e;
+    updateInstallUI();
+  });
+
+  window.addEventListener('appinstalled', ()=>{
+    deferredInstall = null;
+    updateInstallUI();
+    showToast('Fluxo instalado no seu aparelho.');
+  });
+
+  document.getElementById('installBtn').addEventListener('click', async ()=>{
+    if(!deferredInstall) return;
+    deferredInstall.prompt();
+    try{ await deferredInstall.userChoice; }catch(e){}
+    deferredInstall = null;
+    updateInstallUI();
+  });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>{
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    });
+  }
+
   /* ---------------- Init ---------------- */
+  document.getElementById('sigMarkHome').innerHTML = brandMark();
+  document.getElementById('sigMarkSettings').innerHTML = brandMark();
   renderCatShortcuts();
+  initVoiceButton();
   await loadData();
   await loadProfile();
   await generateRecurringDue();
@@ -3251,7 +3878,7 @@
   document.getElementById('loadingScreen').style.display = 'none';
   document.getElementById('appShell').style.visibility = 'visible';
 
-  if(!state.profile.name){ openProfileSheet(true); }
+  if(!state.profile.setupDone && !state.profile.name){ openProfileSheet(true); }
 
 })();
 </script>
